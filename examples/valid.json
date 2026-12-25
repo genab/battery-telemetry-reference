@@ -1,0 +1,30 @@
+[
+  {
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "seq": 1,
+    "observed_at": "2026-01-01T12:00:00Z",
+    "offset_ms": 0,
+    "stream": "battery",
+    "data": {
+      "level_pct": 76,
+      "valid": true,
+      "power": "unplugged",
+      "thermal": "nominal",
+      "foreground": true
+    }
+  },
+  {
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "seq": 2,
+    "observed_at": "2026-01-01T12:01:00Z",
+    "offset_ms": 60000,
+    "stream": "battery",
+    "data": {
+      "level_pct": null,
+      "valid": false,
+      "power": "unknown",
+      "thermal": "unknown",
+      "foreground": false
+    }
+  }
+]

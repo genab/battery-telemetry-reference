@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Battery observation (offline reference)",
+  "$ref": "#/$defs/BatteryWire",
+  "$defs": {
+    "Battery": {
+      "additionalProperties": false,
+      "properties": {
+        "level_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Level Pct"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "power": {
+          "enum": [
+            "unplugged",
+            "charging",
+            "full",
+            "unknown"
+          ],
+          "title": "Power",
+          "type": "string"
+        },
+        "thermal": {
+          "enum": [
+            "nominal",
+            "fair",
+            "serious",
+            "critical",
+            "unknown"
+          ],
+          "title": "Thermal",
+          "type": "string"
+        },
+        "foreground": {
+          "title": "Foreground",
+          "type": "boolean"
+        },
+        "low_power": {
+          "default": false,
+          "title": "Low Power",
+          "type": "boolean"
+        },
+        "post_session": {
+          "default": false,
+          "title": "Post Session",
+          "type": "boolean"
+        },
+        "raw_level": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Level"
+        },
+        "changed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Changed At"
+        }
+      },
+      "required": [
+        "level_pct",
+        "valid",
+        "power",
+        "thermal",
+        "foreground"
+      ],
+      "title": "Battery",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "valid": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "level_pct": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "level_pct": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BatteryWire": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "format": "uuid",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "seq": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string",
+          "pattern": "Z$|[+]00:00$"
+        },
+        "offset_ms": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Offset Ms",
+          "type": "integer"
+        },
+        "stream": {
+          "const": "battery",
+          "title": "Stream",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Battery"
+        }
+      },
+      "required": [
+        "session_id",
+        "seq",
+        "observed_at",
+        "offset_ms",
+        "stream",
+        "data"
+      ],
+      "title": "BatteryWire",
+      "type": "object"
+    }
+  }
+}

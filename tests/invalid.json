@@ -1,0 +1,139 @@
+[
+  {
+    "name": "out-of-range",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": 0,
+      "stream": "battery",
+      "data": {
+        "level_pct": 101,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  },
+  {
+    "name": "invalid-has-percentage",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": 0,
+      "stream": "battery",
+      "data": {
+        "level_pct": 76,
+        "valid": false,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  },
+  {
+    "name": "valid-without-percentage",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": 0,
+      "stream": "battery",
+      "data": {
+        "level_pct": null,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  },
+  {
+    "name": "extra-field",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": 0,
+      "stream": "battery",
+      "data": {
+        "level_pct": 76,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true,
+        "unexpected": "synthetic"
+      }
+    }
+  },
+  {
+    "name": "negative-offset",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": -1,
+      "stream": "battery",
+      "data": {
+        "level_pct": 76,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  },
+  {
+    "name": "malformed-id",
+    "record": {
+      "session_id": "invalid",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": 0,
+      "stream": "battery",
+      "data": {
+        "level_pct": 76,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  },
+  {
+    "name": "non-utc-timestamp",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T13:00:00+01:00",
+      "offset_ms": 0,
+      "stream": "battery",
+      "data": {
+        "level_pct": 76,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  },
+  {
+    "name": "wrong-stream",
+    "record": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "observed_at": "2026-01-01T12:00:00Z",
+      "offset_ms": 0,
+      "stream": "unsupported",
+      "data": {
+        "level_pct": 76,
+        "valid": true,
+        "power": "unplugged",
+        "thermal": "nominal",
+        "foreground": true
+      }
+    }
+  }
+]
